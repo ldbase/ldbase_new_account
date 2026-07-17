@@ -100,7 +100,7 @@ class PendingExistingRecordRequestsBlock extends BlockBase implements ContainerF
       // create render array with text and link list
      return [
        '#theme' => 'pending_existing_records_requests_block',
-       '#intro_text' => t('Users want to link their accounts as contributors to material in projects that you manage. Click the projects listed below to review their requests.'),
+       '#intro_text' => t('An LDbase user wants to be linked to a project you manage. Click below to approve or deny their request.'),
        '#link_list' => [
          '#theme' => 'item_list',
          '#list_type' => 'ul',
