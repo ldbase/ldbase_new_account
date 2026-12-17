@@ -1,5 +1,19 @@
 <?php
 
+use Symfony\Component\Routing\RouteCollection;
+
+/**
+ * Implements hook_route_alter().
+ */
+function ldbase_new_account_route_alter(RouteCollection $collection) {
+  if ($route = $collection->get('user.register')) {
+    $route->setDefault('_controller', '\Drupal\ldbase_new_account\Controller\RegisterRedirectController::redirectToWebform');
+    $route->setDefault('_title', 'Create New Account');
+    // Leave the existing requirements/_access in place so it still only
+    // applies to anonymous users per site settings.
+  }
+}
+
 /**
  * Implements hook_preprocess_HOOK()
  */
